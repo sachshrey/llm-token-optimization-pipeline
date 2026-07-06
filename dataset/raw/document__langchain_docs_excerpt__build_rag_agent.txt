@@ -1,0 +1,266 @@
+Build a RAG agent with LangChain
+
+One of the most powerful LLM-based applications are sophisticated question-answering (Q&A) chatbots which augment LLMs by providing it with structured access to a set of data.
+This might be private data, recent data, or data that is not part of the training data the LLM is trained on.
+These applications use a technique known as Retrieval Augmented Generation, or RAG.
+
+This tutorial will guide you through building an app that answers questions about a long unstructured text:
+
+1. Indexing content: Creating a pipeline for ingesting data from a source and indexing it.
+2. RAG agent: A general-purpose implementation that searches indexed content and passes relevant context to an LLM.
+3. RAG chain: A two-step implementation that uses a single LLM call per query. This is a fast and effective method for simple queries.
+
+The tutorial uses the "LLM Powered Autonomous Agents" blog post by Lilian Weng as an example.
+
+Use LangSmith to trace retrieval and generation as you work through the tutorial.
+
+Setup
+
+Step 1: Install core dependencies
+
+pip:
+pip install langchain langchain-text-splitters bs4 requests
+
+uv:
+uv add langchain langchain-text-splitters bs4 requests
+
+For more details, see the Installation guide.
+
+Step 2: Set up LangSmith
+
+RAG applications run retrieval and generation in sequence. When you run the examples in this tutorial, LangSmith logs a trace for each query so you can inspect retrieval, tool calls, and model responses.
+After you sign up for LangSmith, set your environment variables to start logging traces:
+
+shell:
+export LANGSMITH_TRACING="true"
+export LANGSMITH_API_KEY="..."
+
+Or, set them in Python:
+
+python:
+import getpass
+import os
+
+os.environ["LANGSMITH_TRACING"] = "true"
+os.environ["LANGSMITH_API_KEY"] = getpass.getpass()
+
+Tip: If you are building a production agent, we also recommend you set up LangSmith Engine which monitors your traces, detects issues, and proposes fixes.
+
+Index your content
+
+In the indexing step, you'll take the source content and convert chunks of it into numerical representations. This numerical representation captures the semantic meaning of the chunk. Storing a mapping of these numerical representations and the document chunks in a VectorStore allows you to efficiently retrieve relevant content when a user sends a query based on its own numerical representation.
+
+Indexing commonly works in four steps:
+
+1. Load: Load your data sources into Document objects.
+2. Split: Use text splitters to break large Documents into smaller chunks. This is useful both for indexing data and passing it to a model, as large chunks are harder to search over and either do not fit in a model's finite context window or use more tokens than necessary.
+3. Embed: Embeddings models convert each chunk into a numeric vector that captures its meaning, enabling similarity search over your content.
+4. Store: Use a VectorStore to index chunks and their embeddings for retrieval.
+
+[Diagram: index_diagram - illustrates the load -> split -> embed -> store indexing pipeline]
+
+In the following steps, you will set up the components you need for ingesting your source content.
+
+Note: If you have completed the semantic search tutorial, you can use the retriever function to execute a search from it and skip to RAG agent.
+
+Load documents
+
+Start by loading the blog post contents into a list of Document objects.
+
+Use your libraries of choice to fetch the page contents. This example uses the requests package to fetch the page and BeautifulSoup to parse it to text.
+You can customize the HTML-to-text parsing by passing in parameters into the BeautifulSoup parser with the bs_kwargs parameter.
+In this case only HTML tags with class "post-content", "post-title", or "post-header" are relevant, so you can remove all others:
+
+python:
+import bs4
+import requests
+from langchain_core.documents import Document
+
+
+# Below is a minimal helper for demonstration purposes.
+def load_web_page(url: str, bs_kwargs: dict | None = None) -> list[Document]:
+    response = requests.get(url, timeout=20)
+    response.raise_for_status()
+    soup = bs4.BeautifulSoup(response.text, "html.parser", **(bs_kwargs or {}))
+    return [Document(page_content=soup.get_text(), metadata={"source": url})]
+
+
+# Only keep post title, headers, and content from the full HTML.
+bs4_strainer = bs4.SoupStrainer(class_=("post-title", "post-header", "post-content"))
+docs = load_web_page(
+    "https://lilianweng.github.io/posts/2023-06-23-agent/",
+    bs_kwargs={"parse_only": bs4_strainer},
+)
+
+assert len(docs) == 1
+print(f"Total characters: {len(docs[0].page_content)}")
+
+If you run this code it prints:
+
+Total characters: 43131
+
+You can also review the page content itself:
+
+python:
+print(docs[0].page_content[:500])
+
+Output:
+
+      LLM Powered Autonomous Agents
+
+Date: June 23, 2023  |  Estimated Reading Time: 31 min  |  Author: Lilian Weng
+
+
+Building agents with LLM (large language model) as its core controller is a cool concept. Several proof-of-concepts demos, such as AutoGPT, GPT-Engineer and BabyAGI, serve as inspiring examples. The potentiality of LLM extends beyond generating well-written copies, stories, essays and programs; it can be framed as a powerful general problem solver.
+Agent System Overview#
+In
+
+Split documents
+
+The loaded document is long, which makes it too large to fit into the context window of many models.
+Even for those models that could fit the full post in their context window, models can struggle to find information in very long inputs.
+
+For ease of use, split the Document into chunks. These chunks will be used for embedding and vector storage in the next steps.
+
+Use the RecursiveCharacterTextSplitter to recursively split the document using common separators like new lines, until each chunk is the appropriate size.
+RecursiveCharacterTextSplitter is the recommended TextSplitter for generic text use cases.
+
+python:
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,  # chunk size (characters)
+    chunk_overlap=200,  # chunk overlap (characters)
+    add_start_index=True,  # track index in original document
+)
+all_splits = text_splitter.split_documents(docs)
+
+print(f"Split blog post into {len(all_splits)} sub-documents.")
+
+Output:
+
+Split blog post into 66 sub-documents.
+
+If you want to learn more about text splitters, check out the TextSplitter interface and text splitter integrations.
+
+Select an embeddings model
+
+An embedding is a numeric vector that captures the meaning of each chunk of your blog post. An Embeddings model converts those chunks into vectors so that similar meanings land close together in vector space, enabling you to retrieve relevant sections when a user asks a question.
+
+You can choose from many different embedding integrations which all use the same Interface. Options include:
+
+OpenAI:
+pip install -U "langchain-openai"
+
+import getpass
+import os
+
+if not os.environ.get("OPENAI_API_KEY"):
+    os.environ["OPENAI_API_KEY"] = getpass.getpass("Enter API key for OpenAI: ")
+
+from langchain_openai import OpenAIEmbeddings
+
+embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
+
+Azure:
+pip install -U "langchain-openai"
+
+import getpass
+import os
+
+if not os.environ.get("AZURE_OPENAI_API_KEY"):
+    os.environ["AZURE_OPENAI_API_KEY"] = getpass.getpass("Enter API key for Azure: ")
+
+from langchain_openai import AzureOpenAIEmbeddings
+
+embeddings = AzureOpenAIEmbeddings(
+    azure_endpoint=os.environ["AZURE_OPENAI_ENDPOINT"],
+    azure_deployment=os.environ["AZURE_OPENAI_DEPLOYMENT_NAME"],
+    openai_api_version=os.environ["AZURE_OPENAI_API_VERSION"],
+)
+
+Google Gemini:
+pip install -qU langchain-google-genai
+
+import getpass
+import os
+
+if not os.environ.get("GOOGLE_API_KEY"):
+    os.environ["GOOGLE_API_KEY"] = getpass.getpass("Enter API key for Google Gemini: ")
+
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
+
+Google Vertex:
+pip install -qU langchain-google-vertexai
+
+from langchain_google_vertexai import VertexAIEmbeddings
+
+embeddings = VertexAIEmbeddings(model="text-embedding-005")
+
+AWS:
+pip install -qU langchain-aws
+
+from langchain_aws import BedrockEmbeddings
+
+embeddings = BedrockEmbeddings(model_id="amazon.titan-embed-text-v2:0")
+
+HuggingFace:
+pip install -qU langchain-huggingface
+
+from langchain_huggingface import HuggingFaceEmbeddings
+
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-mpnet-base-v2",
+    encode_kwargs={"normalize_embeddings": True},
+)
+
+Ollama:
+pip install -qU langchain-ollama
+
+from langchain_ollama import OllamaEmbeddings
+
+embeddings = OllamaEmbeddings(model="llama3")
+
+Cohere:
+pip install -qU langchain-cohere
+
+import getpass
+import os
+
+if not os.environ.get("COHERE_API_KEY"):
+    os.environ["COHERE_API_KEY"] = getpass.getpass("Enter API key for Cohere: ")
+
+from langchain_cohere import CohereEmbeddings
+
+embeddings = CohereEmbeddings(model="embed-english-v3.0")
+
+MistralAI:
+pip install -qU langchain-mistralai
+
+import getpass
+import os
+
+if not os.environ.get("MISTRALAI_API_KEY"):
+    os.environ["MISTRALAI_API_KEY"] = getpass.getpass("Enter API key for MistralAI: ")
+
+from langchain_mistralai import MistralAIEmbeddings
+
+embeddings = MistralAIEmbeddings(model="mistral-embed")
+
+Nomic:
+pip install -qU langchain-nomic
+
+import getpass
+import os
+
+if not os.environ.get("NOMIC_API_KEY"):
+    os.environ["NOMIC_API_KEY"] = getpass.getpass("Enter API key for Nomic: ")
+
+from langchain_nomic import NomicEmbeddings
+
+embeddings = NomicEmbeddings(model="nomic-embed-text-v1.5")
+
+NVIDIA:
+pip install -qU langchain-nvidia-ai-endpoints

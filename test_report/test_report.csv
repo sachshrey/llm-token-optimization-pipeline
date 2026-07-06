@@ -1,0 +1,11 @@
+sample_id,type,label,strategy,original_tokens,optimized_tokens,reduction_pct,similarity,latency_ms
+R14,document,high-cost,Hybrid (Deduplication + Relevance Filtering + Compression),2224,733,67.0,0.9496,2370
+SYN01,prompt,high-cost,Hybrid (Deduplication + Relevance Filtering + Rewriting),823,422,48.7,0.9471,665
+SYN08,conversation,high-cost,Hybrid (Deduplication + Compression),952,515,45.9,0.912,1295
+SYN04,prompt,high-cost,Hybrid (Deduplication + Relevance Filtering + Rewriting),829,496,40.2,0.9076,709
+SYN05,prompt,high-cost,Hybrid (Deduplication + Relevance Filtering),859,859,0.0,1.0,734
+R01,conversation,medium,Hybrid (Relevance Filtering + Compression),1852,781,57.8,0.9057,2476
+SYN09,conversation,medium,Compression,382,260,31.9,0.9269,533
+SYN12,prompt,medium,Relevance Filtering,173,173,0.0,1.0,245
+SYN15,prompt,efficient,Relevance Filtering,39,39,0.0,1.0,107
+SYN16,prompt,efficient,None (already efficient),45,45,0.0,1.0,112

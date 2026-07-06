@@ -1,0 +1,175 @@
+User: write down email for recoveryof my instagram account, telling them that there were 2 accounts linked with my phone number, and account other then main was logged into multiple devices, for what reasons i dont know, that other account got blocked, but why they are blocking my main account, there has been no any kind of suspicious activity doen on it since 2018, i respect meta's policy fully.
+Moreover, i even didnt got any kind of warning, so that i could have looked into matter and myself would have stopped activities from other account happening and would have surely even deleted that account, but my main account is completely innoncent, it deserves at least 1 warning pr 1 last chance, and i promise to mantain this account by folllowing all regulations and guidlines of meta for future
+Assistant: Below is a **clear, polite, and professional recovery email** you can send to Instagram / Meta. I’ve corrected grammar, improved tone, and kept it respectful and non-aggressive (this matters a lot for appeals).
+
+You can copy-paste it directly.
+
+Dear Instagram Support Team,
+
+I am writing to respectfully request a review and recovery of my main Instagram account, which has recently been blocked.
+
+My phone number was linked to two Instagram accounts. One of them was my primary and long-standing account, which I have been using since 2018. The other account, which was not my main account, appears to have been logged into multiple devices for reasons unknown to me. Unfortunately, that secondary account was blocked.
+
+However, I do not understand why my main account has also been blocked. Since its creation in 2018, there has been absolutely no suspicious, abusive, or policy-violating activity on my main account. I have always respected and followed Meta’s community guidelines and policies.
+
+Moreover, I did not receive any prior warning or notification regarding this issue. Had I received even a single warning, I would have immediately investigated the matter, stopped any activity related to the other account, and even permanently deleted that account myself. I sincerely believe my main account is completely innocent in this situation.
+
+I kindly request that my main account be given at least one warning or a final chance. I assure you that going forward, I will strictly maintain this account in full compliance with all Meta and Instagram regulations and guidelines.
+
+I respectfully ask you to please review my case once again and restore access to my main Instagram account.
+
+Thank you very much for your time and consideration. I truly appreciate your support.
+
+Sincerely,
+[Your Full Name]
+[Your Instagram Username]
+[Registered Email / Phone Number]
+
+### Tips before sending
+
+* Replace the placeholders (`[Your Instagram Username]`, etc.)
+* Keep the tone calm (don’t add anger or threats)
+* Submit this via **Instagram → Help → Appeal / Account Disabled form**
+
+If you want, I can also:
+
+* Make it **shorter**
+* Make it **more emotional**
+* Make it **more legal/formal**
+* Adapt it for the **appeal form text box** (character-limited)
+
+Just tell me 👍
+User: mail id
+Assistant: Instagram **does not officially support account recovery via direct email anymore**. Most recovery is handled through **forms**, not mail IDs.
+
+Still, here is the **accurate and practical answer** 👇
+
+---
+
+## ❌ Direct Email (Mostly Not Effective)
+
+These email IDs **exist**, but **usually do not reply**:
+
+* [support@instagram.com](mailto:support@instagram.com)
+* [security@mail.instagram.com](mailto:security@mail.instagram.com)
+* [info@instagram.com](mailto:info@instagram.com)
+
+👉 You *can* try sending your mail here, but **do not rely on it**.
+
+---
+
+## ✅ OFFICIAL & WORKING METHOD (Recommended)
+
+### 🔹 Instagram Account Disabled Appeal Form
+
+Use this form (this is what Meta actually reviews):
+
+👉 **Instagram Account Disabled Appeal**
+[https://www.instagram.com/help/contact/606967319425038](https://www.instagram.com/help/contact/606967319425038)
+
+Fill with:
+
+* Full name
+* Instagram username (main account)
+* Email linked to account
+* Phone number
+* Explanation (paste the email text I wrote for you)
+
+---
+
+### 🔹 If you see “violated terms” message
+
+Use this instead:
+
+👉 [https://www.instagram.com/help/contact/1652567838289083](https://www.instagram.com/help/contact/1652567838289083)
+
+---
+
+## 🔁 Pro Tip (Important)
+
+* Submit the form **once per day**
+* Use **same email & phone number**
+* Don’t change text too much
+* Be patient (reply can take 24 hrs – 7 days)
+
+---
+
+If you want, I can:
+
+* **Shorten the appeal text** to fit the form perfectly
+* **Rewrite it stronger** for higher chances
+* Tell you **which exact option to select** in the form based on what error Instagram shows
+
+Just tell me what message you see on Instagram when you try to log in.
+User: In 3 lines
+Assistant: Instagram does **not provide an official recovery email**; account recovery is handled only through appeal forms.
+You can *try* emailing **[support@instagram.com](mailto:support@instagram.com)** or **[security@mail.instagram.com](mailto:security@mail.instagram.com)**, but replies are unlikely.
+For real results, submit the appeal here: [https://www.instagram.com/help/contact/606967319425038](https://www.instagram.com/help/contact/606967319425038)
+User: Write down message in 3 lines for mail
+Assistant: My phone number was linked to two accounts; one secondary account was blocked due to unknown activity, but my main account (active since 2018) has always followed Meta policies.
+I never received any warning and would have immediately resolved or deleted the other account if informed.
+Kindly review and restore my main account and grant me one final chance to continue following all Meta guidelines.
+User: I have requested for deleted content for banned account, what will insta send as part of delete?
+Assistant: When you request **“Download Your Information”** for a **banned Instagram account**, Instagram usually sends a **ZIP file** (if the request is approved) containing **only retrievable data**, not everything.
+
+### What you’ll typically get ✅
+
+* **Profile info**: username, bio, profile photo
+* **Posts & videos** (only if still stored and not permanently removed)
+* **Stories** (limited / recent only)
+* **Messages (DMs)** you sent/received (sometimes partial)
+* **Account activity**: login history, IP info
+* **Settings & preferences**
+
+### What you will NOT get ❌
+
+* Content that **violated policies** and caused the ban
+* Permanently deleted posts/messages
+* Access to the account itself (download ≠ recovery)
+
+📌 **Important:**
+If the ban is permanent or content was removed for policy violations, the file may be **very limited** or Instagram may reply that **no data is available**.
+
+If you want, tell me:
+
+* How long ago the account was banned
+* Whether Instagram said the ban is *temporary or permanent*
+
+I can tell you exactly what to expect in your case.
+User: Highlights?
+Assistant: **Short answer:**
+❌ **No, Instagram usually does NOT include Highlights** in data downloads for **banned accounts**.
+
+**Why:**
+
+* Highlights are saved Stories
+* Stories are often **expired or permanently removed**
+* If the account is banned, Highlights are typically **not retrievable**
+
+**What you *might* get instead (rare cases):**
+
+* A few **recent story media files** (not organized as Highlights)
+* Basic metadata (dates, captions)
+
+📌 Even for active accounts, Instagram **does not guarantee Highlights** in downloads—so for banned accounts, chances are **very low**.
+
+If you want, tell me:
+
+* Was the account **permanently banned** or **temporarily disabled**?
+* How old the Highlights were?
+
+I’ll give you a precise expectation.
+User: When will i get them?
+Assistant: If Instagram **approves your data request**, here’s the usual timeline:
+
+* ⏳ **24 hours to 14 days** is most common
+* ⏰ In some cases, it can take **up to 30 days** (Instagram mentions this officially)
+* 📩 You’ll receive an **email with a download link** (ZIP file)
+
+**Important to know:**
+
+* If the account is **permanently banned**, Instagram may email saying **no data is available**
+* Highlights/stories are often **not included**, even if you receive the file
+* The download link usually **expires in a few days**, so download it quickly
+
+If you don’t receive anything after **14–30 days**, it usually means the request was **denied or limited**.

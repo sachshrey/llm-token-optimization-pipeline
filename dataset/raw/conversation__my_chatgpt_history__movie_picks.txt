@@ -1,0 +1,36 @@
+User: Set it up
+The life list
+Your place or mine
+When we first met
+Le Dolce Villa
+A family affair
+
+Which one to watch with my small sister?
+Assistant: For watching with your small sister, I’d rank them like this:
+	1	The Life List
+	•	Best overall family-safe option from your list
+	•	Emotional, light, inspiring, wholesome vibe
+	•	Very little awkward content
+	•	Easy and engaging watch with family
+	2	Your Place or Mine
+	•	Fun and cozy rom-com
+	•	Mostly safe, but has a few mature/flirty moments
+	•	Okay with family, but slightly more adult than The Life List
+	3	When We First Met
+	•	Funny time-loop romance
+	•	Lighthearted and entertaining
+	•	Some dating/romantic jokes, but generally manageable
+	4	La Dolce Villa
+	•	Relaxed Italy vibe, family-friendly enough
+	•	Slower paced though; younger viewers may get bored
+	5	A Family Affair
+	•	Most awkward with family/small sister
+	•	More adult romance and uncomfortable moments
+	•	Would avoid for family viewing
+So the safest + most enjoyable pick is:
+ The Life List
+If you want, I can also suggest:
+	•	funniest option
+	•	most emotional option
+	•	best Hindi-dubbed option
+	•	movies similar to Brooklyn Nine-Nine humor but family-safe.
